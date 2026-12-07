@@ -64,3 +64,28 @@ export async function addResource(resource) {
   if (!res.ok) throw new Error(data.message || "Could not add resource");
   return data;
 }
+export async function getMe() {
+  const res = await fetch(`${API}/users/me`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Error("Could not load your account");
+  return res.json();
+}
+
+export async function toggleFavorite(id) {
+  const res = await fetch(`${API}/users/favorites/${id}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Error("Could not update favorites");
+  return res.json();
+}
+
+export async function toggleChecklistStep(stepId) {
+  const res = await fetch(`${API}/users/checklist/${stepId}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Error("Could not update checklist");
+  return res.json();
+}

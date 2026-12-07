@@ -28,7 +28,7 @@ export default function AuthForm({ onAuth }) {
       className="bg-white rounded-xl shadow p-6 max-w-md mx-auto flex flex-col gap-3"
     >
       <h2 className="text-xl font-bold text-green-900">
-        {mode === "login" ? "Admin sign in" : "Create admin account"}
+        {mode === "login" ? "Sign in" : "Create your account"}
       </h2>
       {mode === "register" && (
         <input

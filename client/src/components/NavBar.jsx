@@ -13,16 +13,25 @@ export default function NavBar({ user, onLogout }) {
         <NavLink to="/" className={linkClass}>
           Directory
         </NavLink>
-        <NavLink to="/admin" className={linkClass}>
-          {user ? "Admin" : "Admin sign in"}
+        <NavLink to="/checklist" className={linkClass}>
+          First 30 Days
         </NavLink>
-        {user && (
-          <button
-            onClick={onLogout}
-            className="px-4 py-1.5 rounded-full text-sm font-medium bg-white text-green-950 hover:bg-amber-100"
-          >
-            Sign out
-          </button>
+        {user ? (
+          <>
+            <NavLink to="/admin" className={linkClass}>
+              Admin
+            </NavLink>
+            <button
+              onClick={onLogout}
+              className="px-4 py-1.5 rounded-full text-sm font-medium bg-white text-green-950 hover:bg-amber-100"
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <NavLink to="/signin" className={linkClass}>
+            Sign in
+          </NavLink>
         )}
       </div>
     </nav>

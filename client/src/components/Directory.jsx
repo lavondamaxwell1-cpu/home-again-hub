@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchResources } from "../api";
+import { fetchResources, getMe, toggleFavorite } from "../api";
 import ResourceCard from "./ResourceCard";
 
 const CATEGORIES = [
@@ -14,12 +14,14 @@ const CATEGORIES = [
   "Support & Mentoring",
 ];
 
-export default function Directory() {
+export default function Directory({ user }) {
   const [resources, setResources] = useState([]);
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [favoriteIds, setFavoriteIds] = useState([]);
+  const [showFavorites, setShowFavorites] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -31,6 +33,29 @@ export default function Directory() {
       .catch(() => setError("Could not load resources. Is the server running?"))
       .finally(() => setLoading(false));
   }, [category, search]);
+
+  useEffect(() => {
+    if (!user) {
+      setFavoriteIds([]);
+      return;
+    }
+    getMe()
+      .then((me) => setFavoriteIds(me.favorites.map((f) => f._id)))
+      .catch(() => setFavoriteIds([]));
+  }, [user]);
+
+  async function handleToggleFavorite(id) {
+    try {
+      const favorites = await toggleFavorite(id);
+      setFavoriteIds(favorites.map((f) => f._id));
+    } catch {
+      setError("Could not update favorites. Please sign in again.");
+    }
+  }
+
+  const shown = showFavorites
+    ? resources.filter((r) => favoriteIds.includes(r._id))
+    : resources;
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
@@ -66,23 +91,42 @@ export default function Directory() {
             {c}
           </button>
         ))}
+        {user && (
+          <button
+            onClick={() => setShowFavorites(!showFavorites)}
+            className={`px-3 py-1.5 rounded-full text-sm font-medium ${
+              showFavorites
+                ? "bg-amber-400 text-green-950"
+                : "bg-white border text-amber-600"
+            }`}
+          >
+            ★ My favorites
+          </button>
+        )}
       </div>
 
       <p className="mt-6 text-sm text-gray-600">
         {loading
           ? "Loading…"
-          : `${resources.length} resource${resources.length === 1 ? "" : "s"} found`}
+          : `${shown.length} resource${shown.length === 1 ? "" : "s"} found`}
       </p>
       {error && <p className="mt-2 text-red-700">{error}</p>}
 
       <div className="grid gap-5 mt-4 sm:grid-cols-2 lg:grid-cols-3">
-        {resources.map((r) => (
-          <ResourceCard key={r._id} resource={r} />
+        {shown.map((r) => (
+          <ResourceCard
+            key={r._id}
+            resource={r}
+            isFavorite={favoriteIds.includes(r._id)}
+            onToggleFavorite={user ? handleToggleFavorite : null}
+          />
         ))}
       </div>
-      {!loading && resources.length === 0 && !error && (
+      {!loading && shown.length === 0 && !error && (
         <p className="mt-6 text-gray-600">
-          No resources match that search yet.
+          {showFavorites
+            ? "No favorites saved yet — tap the star on any resource to save it here."
+            : "No resources match that search yet."}
         </p>
       )}
     </main>

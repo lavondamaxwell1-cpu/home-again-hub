@@ -5,6 +5,9 @@ import Header from "./components/Header";
 import Directory from "./components/Directory";
 import Admin from "./components/Admin";
 import { getSavedUser, clearSession } from "./api";
+import Checklist from "./components/Checklist";
+import SignIn from "./components/SignIn";
+
 
 export default function App() {
   const [user, setUser] = useState(getSavedUser);
@@ -19,7 +22,9 @@ export default function App() {
       <NavBar user={user} onLogout={handleLogout} />
       <Header />
       <Routes>
-        <Route path="/" element={<Directory />} />
+        <Route path="/" element={<Directory user={user} />} />
+        <Route path="/checklist" element={<Checklist user={user} />} />
+        <Route path="/signin" element={<SignIn onAuth={setUser} />} />
         <Route
           path="/admin"
           element={
