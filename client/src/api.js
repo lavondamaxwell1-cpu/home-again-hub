@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export function getToken() {
   return localStorage.getItem("hah_token");
@@ -87,5 +87,33 @@ export async function toggleChecklistStep(stepId) {
     headers: { Authorization: `Bearer ${getToken()}` },
   });
   if (!res.ok) throw new Error("Could not update checklist");
+  return res.json();
+}
+
+export async function submitSuggestion(suggestion) {
+  const res = await fetch(`${API}/suggestions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(suggestion),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || "Could not send suggestion");
+  return data;
+}
+
+export async function fetchSuggestions() {
+  const res = await fetch(`${API}/suggestions`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Error("Could not load suggestions");
+  return res.json();
+}
+
+export async function deleteSuggestion(id) {
+  const res = await fetch(`${API}/suggestions/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) throw new Error("Could not delete suggestion");
   return res.json();
 }

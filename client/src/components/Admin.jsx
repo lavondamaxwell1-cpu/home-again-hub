@@ -1,5 +1,6 @@
 import AuthForm from "./AuthForm";
 import AddResourceForm from "./AddResourceForm";
+import SuggestionList from "./SuggestionList";
 
 export default function Admin({ user, onAuth, onLogout }) {
   return (
@@ -20,6 +21,7 @@ export default function Admin({ user, onAuth, onLogout }) {
             </button>
           </div>
           <AddResourceForm />
+          <SuggestionList />
         </div>
       )}
     </main>

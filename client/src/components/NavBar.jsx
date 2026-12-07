@@ -16,6 +16,9 @@ export default function NavBar({ user, onLogout }) {
         <NavLink to="/checklist" className={linkClass}>
           First 30 Days
         </NavLink>
+        <NavLink to="/suggest" className={linkClass}>
+          Suggest
+        </NavLink>
         {user ? (
           <>
             <NavLink to="/admin" className={linkClass}>
