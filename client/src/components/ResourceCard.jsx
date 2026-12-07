@@ -38,7 +38,7 @@ export default function ResourceCard({
         </a>
       )}
       <p className="text-xs text-gray-500 mt-auto pt-2 border-t">
-        Cost: {resource.cost}
+        📍 {resource.city} · Cost: {resource.cost}
         {resource.serves ? ` · Helps: ${resource.serves}` : ""}
       </p>
     </div>

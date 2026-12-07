@@ -22,8 +22,15 @@ export function clearSession() {
   localStorage.removeItem("hah_user");
 }
 
-export async function fetchResources({ category = "", search = "" } = {}) {
+export async function fetchResources({
+  category = "",
+  search = "",
+  city = "",
+} = {}) {
   const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (search) params.set("search", search);
+  if (city) params.set("city", city);
   if (category) params.set("category", category);
   if (search) params.set("search", search);
   const res = await fetch(`${API}/resources?${params}`);

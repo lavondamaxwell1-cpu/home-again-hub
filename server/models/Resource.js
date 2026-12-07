@@ -10,6 +10,7 @@ const resourceSchema = new mongoose.Schema(
     website: { type: String, default: "" },
     cost: { type: String, default: "Free" },
     serves: { type: String, default: "" },
+    city: { type: String, default: "Columbia" },
   },
   { timestamps: true },
 );

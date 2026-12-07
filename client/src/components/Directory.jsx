@@ -59,6 +59,21 @@ export default function Directory({ user }) {
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
+      <label className="block mb-4">
+        <span className="text-sm font-medium text-green-900">Your area</span>
+        <select
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+          className="mt-1 w-full border rounded-lg px-4 py-3 shadow-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-700"
+        >
+          <option value="">All of South Carolina</option>
+          {CITIES.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      </label>
       <input
         type="text"
         value={search}

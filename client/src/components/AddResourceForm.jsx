@@ -60,11 +60,12 @@ export default function AddResourceForm() {
         className="border rounded-lg px-3 py-2"
       />
       <select
-        value={form.category}
-        onChange={(e) => update("category", e.target.value)}
+        value={form.city}
+        onChange={(e) => update("city", e.target.value)}
         className="border rounded-lg px-3 py-2"
       >
-        {CATEGORIES.map((c) => (
+        <option value="Statewide">Statewide (shows under every city)</option>
+        {CITIES.map((c) => (
           <option key={c} value={c}>
             {c}
           </option>
