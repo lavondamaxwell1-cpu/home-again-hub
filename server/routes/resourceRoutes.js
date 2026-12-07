@@ -44,4 +44,14 @@ router.post("/", auth, async (req, res) => {
   }
 });
 
+// DELETE /api/resources/:id — remove a resource (must be logged in)
+router.delete('/:id', auth, async (req, res) => {
+  try {
+    const resource = await Resource.findByIdAndDelete(req.params.id);
+    if (!resource) return res.status(404).json({ message: 'Resource not found' });
+    res.json({ message: 'Resource deleted' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
 module.exports = router;
