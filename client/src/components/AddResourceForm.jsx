@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { addResource } from "../api";
+import { CITIES } from "../data/cities";
 
 const CATEGORIES = [
   "Jobs & Training",
@@ -16,6 +17,7 @@ const CATEGORIES = [
 const EMPTY = {
   name: "",
   category: "Jobs & Training",
+  city: "Columbia",
   description: "",
   address: "",
   phone: "",
@@ -71,6 +73,7 @@ export default function AddResourceForm() {
           </option>
         ))}
       </select>
+      <select value={form.category} onChange={(e) => update("category", e.target.value)} className="border rounded-lg px-3 py-2">{CATEGORIES.map((c) => (<option key={c} value={c}>{c}</option>))}</select>
       <textarea
         value={form.description}
         onChange={(e) => update("description", e.target.value)}

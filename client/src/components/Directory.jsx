@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchResources, getMe, toggleFavorite } from "../api";
+import { CITIES } from "../data/cities";
 import ResourceCard from "./ResourceCard";
 
 const CATEGORIES = [
@@ -18,6 +19,7 @@ export default function Directory({ user }) {
   const [resources, setResources] = useState([]);
   const [category, setCategory] = useState("");
   const [search, setSearch] = useState("");
+  const [city, setCity] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [favoriteIds, setFavoriteIds] = useState([]);
@@ -25,14 +27,14 @@ export default function Directory({ user }) {
 
   useEffect(() => {
     setLoading(true);
-    fetchResources({ category, search })
+    fetchResources({ category, search, city })
       .then((data) => {
         setResources(data);
         setError("");
       })
       .catch(() => setError("Could not load resources. Is the server running?"))
       .finally(() => setLoading(false));
-  }, [category, search]);
+  }, [category, search, city]);
 
   useEffect(() => {
     if (!user) {
