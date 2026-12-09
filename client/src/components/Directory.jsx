@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchResources, getMe, toggleFavorite } from "../api";
 import { CITIES } from "../data/cities";
 import ResourceCard from "./ResourceCard";
+import Welcome from "./Welcome";
 
 const CATEGORIES = [
   "Jobs & Training",
@@ -61,6 +62,7 @@ export default function Directory({ user }) {
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
+      <Welcome />
       <label className="block mb-4">
         <span className="text-sm font-medium text-green-900">Your area</span>
         <select
