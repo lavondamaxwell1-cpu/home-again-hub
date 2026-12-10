@@ -3,6 +3,7 @@ import { fetchResources, getMe, toggleFavorite } from "../api";
 import { CITIES } from "../data/cities";
 import ResourceCard from "./ResourceCard";
 import Welcome from "./Welcome";
+import CategoryBrowse from "./CategoryBrowse";
 
 const CATEGORIES = [
   "Jobs & Training",
@@ -18,7 +19,9 @@ const CATEGORIES = [
 
 export default function Directory({ user }) {
   const [resources, setResources] = useState([]);
-  const [category, setCategory] = useState("");
+  const [category, setCategory] = useState(() => new URLSearchParams(window.location.search).get("category") || "");
+  const [counts, setCounts] = useState({});
+  const [visibleCount, setVisibleCount] = useState(12);
   const [search, setSearch] = useState("");
   const [city, setCity] = useState("");
   const [loading, setLoading] = useState(true);
@@ -46,6 +49,8 @@ export default function Directory({ user }) {
       .then((me) => setFavoriteIds(me.favorites.map((f) => f._id)))
       .catch(() => setFavoriteIds([]));
   }, [user]);
+  useEffect(() => { fetchResources({ category: "", search: "", city: "" }).then((data) => { const tally = {}; data.forEach((r) => { tally[r.category] = (tally[r.category] || 0) + 1; }); setCounts(tally); }).catch(() => {}); }, []);
+  useEffect(() => { setVisibleCount(12); }, [category, search, city, showFavorites]);
 
   async function handleToggleFavorite(id) {
     try {
@@ -63,6 +68,7 @@ export default function Directory({ user }) {
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
       <Welcome />
+      <CategoryBrowse counts={counts} activeCategory={category} onSelect={setCategory} />
       <label className="block mb-4">
         <span className="text-sm font-medium text-green-900">Your area</span>
         <select
@@ -131,8 +137,8 @@ export default function Directory({ user }) {
       </p>
       {error && <p className="mt-2 text-red-700">{error}</p>}
 
-      <div className="grid gap-5 mt-4 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((r) => (
+      <div id="resource-results" className="grid gap-5 mt-4 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.slice(0, visibleCount).map((r) => (
           <ResourceCard
             key={r._id}
             resource={r}
@@ -141,6 +147,7 @@ export default function Directory({ user }) {
           />
         ))}
       </div>
+      {!loading && visibleCount < shown.length && (<div className="mt-6 text-center"><button type="button" onClick={() => setVisibleCount((c) => c + 12)} className="px-5 py-2.5 rounded-full bg-[#123332] text-white font-semibold">Show more ({shown.length - visibleCount} remaining)</button></div>)}
       {!loading && shown.length === 0 && !error && (
         <p className="mt-6 text-gray-600">
           {showFavorites
