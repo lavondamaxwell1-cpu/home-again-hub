@@ -8,6 +8,7 @@ import { getSavedUser, clearSession } from "./api";
 import Checklist from "./components/Checklist";
 import SignIn from "./components/SignIn";
 import SuggestForm from "./components/SuggestForm";
+import HelperChat from "./components/HelperChat";
 
 export default function App() {
   const [user, setUser] = useState(getSavedUser);
@@ -21,6 +22,7 @@ export default function App() {
     <div className="min-h-screen bg-amber-50">
       <NavBar user={user} onLogout={handleLogout} />
       <Header />
+      <HelperChat />
       <Routes>
         <Route path="/" element={<Directory user={user} />} />
         <Route path="/checklist" element={<Checklist user={user} />} />

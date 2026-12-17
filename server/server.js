@@ -6,15 +6,22 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-
+ const helperRoutes = require("./routes/helperRoutes");
 const app = express();
+
+
+
+
+
+
+
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/resources", require("./routes/resourceRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/suggestions", require("./routes/suggestionRoutes"));
-
+ app.use("/api/helper", helperRoutes);
 
 
 app.get('/', (req, res) => {
