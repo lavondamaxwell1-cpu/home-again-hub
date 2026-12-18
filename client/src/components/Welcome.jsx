@@ -44,7 +44,7 @@ export default function Welcome() {
         </p>
 
         <p className="text-sm text-emerald-100">
-          135 resources across 12 South Carolina cities, plus statewide services
+          158 resources across 12 South Carolina cities, plus statewide services
           like SC 211 and SC Works. Know a resource we&rsquo;re missing?{" "}
           <Link
             to="/suggest"
